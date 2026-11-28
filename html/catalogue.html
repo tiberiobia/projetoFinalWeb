@@ -21,7 +21,10 @@
       rel="stylesheet"
     />
     <link href="../css/global.css" rel="stylesheet" />
-    <!--CMT alternativa nos requisitos do enunciado: a avaliar  -->
+    <!-- defer this javascrpt  -->
+    <script src="../js/catalogue.js" defer></script>
+    <!-- Bootsrap icons -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   </head>
 
   <body>
@@ -104,10 +107,23 @@
           </select>
         </div>
         <div class="container"><h2>Cursos</h2></div>
+        <!-- //row GUTTER 3 -->
         <div class="row g-3" id="catalogList">
-          <article>
-            <h3>Nome</h3>
-            <!--CMT CORRIGIR Css pre criada. impossivel usar ID-->
+          <!-- //article acaba sendo a coluna; peca em si mesma, nao seccao -->
+           <!-- //article funciona como template, apagado pelo javascript cardContainer.replaceChildren(); -->
+          <article class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 course-card">
+              <div class="card-body">
+                <h3 class="card-title h5">Arqueologia da Abstração</h3>
+                <!-- aria hidden esconde o icon -->
+                <p class="card-text"><i class="bi bi-clock" aria-hidden="true"></i>32</p>
+                <span class="badge-soft">Documentação</span>
+                <p class="card-text">
+                  Escavar código legado sem acordar a produção. Main Skill:
+                  decidir o que fazer com o comentário «não mexer».
+                </p>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -201,6 +217,5 @@
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/home.js"></script>
   </body>
 </html>
