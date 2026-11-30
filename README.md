@@ -1,5 +1,6 @@
 # 🌐  — Projeto Final de Programação Web
 
+
 >**Curso:** Software Developer (CESAE Digital)
 >**Módulo:** Programação Web (HTML, CSS, Bootstrap 5.3 e JavaScript)
 >**Formador:** Francisco Perez
@@ -75,3 +76,25 @@ projetoFinalWeb/
 ├── assets/ 
 │    └── (imagens do site) 
 └── README.md
+
+
+```
+### 📷 Fontes das Imagens e Créditos
+
+As imagens utilizadas no página news foram retiradas da plataforma [Unsplash](https://unsplash.com) (banco de imagens livres de direitos autorais) e armazenadas na pasta `assets/`:
+
+1. **`assets/bootcamp.jpeg`**
+   * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 1) e Card da Notícia 1 (*Bootcamp Full-Stack*)
+   * **Origem:** [https://images.unsplash.com/photo-1517694712202-14dd9538aa97](https://images.unsplash.com/photo-1517694712202-14dd9538aa97)
+
+2. **`assets/workshop.jpeg`**
+   * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 3) e Card da Notícia 2 (*Workshop IA Generativa*)
+   * **Origem:** [https://images.unsplash.com/photo-1531482615713-2afd69097998](https://images.unsplash.com/photo-1531482615713-2afd69097998)
+
+3. **`assets/equipa.jpeg`**
+   * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 2) e Card da Notícia 3 (*Hackathon &amp; Parcerias*)
+   * **Origem:** [https://images.unsplash.com/photo-1522071820081-009f0129c71c](https://images.unsplash.com/photo-1522071820081-009f0129c71c)
+
+*(Nota: A página de **Contacto (`contact.html`)** é composta por elementos estruturais do Bootstrap e formulários, não recorrendo a imagens).*
+
+```
