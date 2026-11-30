@@ -1,5 +1,6 @@
 # 🌐  — Projeto Final de Programação Web
 
+
 >**Curso:** Software Developer (CESAE Digital)
 >**Módulo:** Programação Web (HTML, CSS, Bootstrap 5.3 e JavaScript)
 >**Formador:** Francisco Perez
@@ -97,4 +98,42 @@ As imagens utilizadas no página news foram retiradas da plataforma [Unsplash](h
 *(Nota: A página de **Contacto (`contact.html`)** é composta por elementos estruturais do Bootstrap e formulários, não recorrendo a imagens).*
 
 ```
+#### Créditos catálogo
 
+As imagens utilizadas na página do catálogo são da autoria de [Growtika](https://unsplash.com/@growtika), foram retiradas da plataforma [Unsplash](https://unsplash.com) (Licença Unsplash) e armazenadas na pasta `assets/`:
+
+1. **`assets/growtika-EEaE5_mx8Rw-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Arqueologia da Abstração*
+   * **Origem:** [https://unsplash.com/photos/EEaE5_mx8Rw](https://unsplash.com/photos/EEaE5_mx8Rw)
+
+2. **`assets/growtika-8z9YLbQhxvE-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Aikido para Pedidos de Última Hora*
+   * **Origem:** [https://unsplash.com/photos/8z9YLbQhxvE](https://unsplash.com/photos/8z9YLbQhxvE)
+
+3. **`assets/growtika-pOWw4jJxKO8-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Skills Transumanas: Versão 2.0 de Ti*
+   * **Origem:** [https://unsplash.com/photos/pOWw4jJxKO8](https://unsplash.com/photos/pOWw4jJxKO8)
+
+4. **`assets/growtika-0_SXOMJnhqI-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Observabilidade ou: Onde Está o Wally?*
+   * **Origem:** [https://unsplash.com/photos/0_SXOMJnhqI](https://unsplash.com/photos/0_SXOMJnhqI)
+
+5. **`assets/growtika-Mw3SqzUt_WM-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Quem Testa os Testes?*
+   * **Origem:** [https://unsplash.com/photos/Mw3SqzUt_WM](https://unsplash.com/photos/Mw3SqzUt_WM)
+
+6. **`assets/growtika-hFVYuJ-Eqjs-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Git Blame: Uma Série Forense*
+   * **Origem:** [https://unsplash.com/photos/hFVYuJ-Eqjs](https://unsplash.com/photos/hFVYuJ-Eqjs)
+
+7. **`assets/growtika-sTbhw3_IUd4-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Programar a Dois com um Fantasma*
+   * **Origem:** [https://unsplash.com/photos/sTbhw3_IUd4](https://unsplash.com/photos/sTbhw3_IUd4)
+
+8. **`assets/growtika-ZfVyuV8l7WU-unsplash.jpg`**
+   * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *A Documentação que Ninguém Leu (Até Agora)*
+   * **Origem:** [https://unsplash.com/photos/ZfVyuV8l7WU](https://unsplash.com/photos/ZfVyuV8l7WU)
+
+### 📚 Bibliotecas
+
+* [Bootstrap Icons](https://icons.getbootstrap.com) — ícones, licença MIT
