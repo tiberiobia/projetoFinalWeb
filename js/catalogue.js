@@ -84,6 +84,8 @@ const courses = [
 //console.log(courses.length);
 //console.log(courses[1].name);
 
+window.courseCatalog = courses; // disponibilizar a lista de cursos para outros ficheiros JS
+
 // CRIAR FUNCAO encontra o container ->para cada curso -> cria -> preenche ->
 
 //esta variavel vai ser chamada pela func render cards
