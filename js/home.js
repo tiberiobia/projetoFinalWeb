@@ -1,13 +1,13 @@
 const coursesCarousel = document.getElementById("coursesCarousel");
 
 if (coursesCarousel) {
-  const courses = window.courseCatalog;
+  const courses = window.courseCatalog;//assume que o catálogo de cursos está disponível globalmente como window.courseCatalog
   if (!Array.isArray(courses)) {
     throw new Error("Os cursos do catálogo não foram carregados.");
   }
 
-  const indicators = coursesCarousel.querySelector(".carousel-indicators");
-  const carouselInner = coursesCarousel.querySelector(".carousel-inner");
+  const indicators = coursesCarousel.querySelector(".carousel-indicators");// elemento de indicadores do carrossel
+  const carouselInner = coursesCarousel.querySelector(".carousel-inner");// elemento interno do carrossel
 
   courses.slice(0, 3).forEach((course, index) => {
     const indicator = document.createElement("button");
