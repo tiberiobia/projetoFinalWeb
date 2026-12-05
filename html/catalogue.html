@@ -21,186 +21,73 @@
       rel="stylesheet"
     />
     <link href="../css/global.css" rel="stylesheet" />
-    <!--CMT alternativa nos requisitos do enunciado: a avaliar  -->
+    <!-- defer this javascrpt  -->
+    <script src="../js/catalogue.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <!-- Bootsrap icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
     <!-- Barra de navegação -->
-    <header>
-      <nav
-        class="navbar navbar-expand-lg fixed-top site-nav"
-        aria-label="Navegação principal"
-      >
-        <div class="container">
-          <a class="navbar-brand fw-bold" href="index.html"
-            ><span class="brand-mark">&lt;/&gt;</span> Kora Tech</a
-          >
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menu"
-            aria-controls="menu"
-            aria-expanded="false"
-            aria-label="Abrir menu"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-              <li class="nav-item">
-                <a class="nav-link" href="home.html">Início</a>
-              </li>
-              <li class="nav-item">
-                <a
-                  class="nav-link active"
-                  href="catalogue.html"
-                  aria-current="page"
-                  >Cursos</a
-                >
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="about.html">Sobre</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="news.html">Notícias</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="contact.html">Contacto</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="faq.html">Perguntas Frequentes</a>
-              </li>
-              <li class="nav-item ms-lg-2 my-2 my-lg-0">
-                <button
-                  type="button"
-                  id="themeToggle"
-                  class="btn btn-outline-secondary btn-sm rounded-pill px-3"
-                  aria-label="Alternar modo escuro"
-                >
-                  🌙 Escuro
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </header>
+    <div id="header-placeholder"></div>
 
     <main class="site-main">
-      <section id="hero">
-        <div class="container">
-          <h1>Os Nossos Cursos</h1>
-          <p>lorem</p>
+      <section class="hero">
+        <div class="container text-center pt-2 pb-2 mb-4">
+          <h1 class="mb-0">Atreve-te à Singularidade.</h1>
+          <p>Inscrições abertas</p>
         </div>
       </section>
-      <section>
-        <div id="search-area">
-          <input type="search" id="searchInput" />
-          <select id="categoryFilter">
-            <option></option>
-            <option></option>
-            <option></option>
-          </select>
+      <section class="container px-2 px-md-5 ">
+        <div id="search-area" class="row g-2 px-2 pb-5">
+          <div class="col-md-8">
+            <label for="searchInput">Pesquisa</label>
+            <input type="search" id="searchInput" class="form-control" />
+          </div>
+          <div class="col-md-4">
+            <label for="categoryFilter">Filtros</label>
+            <select id="categoryFilter" class="form-select">
+              <option value="all">Todos os cursos</option>
+              <option value="Documentação">Documentação</option>
+              <option value="Hubris Skills">Hubris Skills</option>
+              <option value="Observabilidade">Observabilidade</option>
+              <option value="Engenhairia">Engenhairia</option>
+            </select>
+          </div>
         </div>
-        <div class="container"><h2>Cursos</h2></div>
-        <div class="row g-3" id="catalogList">
-          <article>
-            <h3>Nome</h3>
-            <!--CMT CORRIGIR Css pre criada. impossivel usar ID-->
+        <h2 >Cursos</h2>
+        <!-- //row GUTTER 3 -->
+        <div class="row g-3 " id="catalogList">
+          <!-- //article acaba sendo a coluna; peca em si mesma, nao seccao -->
+          <!-- //article funciona como template, apagado pelo javascript catalogList.replaceChildren(); -->
+          <article class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 course-card">
+              <div class="card-img-top"></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Arqueologia da Abstração</h3>
+                <!-- aria hidden esconde o icon -->
+                <p class="card-text">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>32
+                </p>
+                <p class="card-text">
+                  Escavar código legado sem acordar a produção. Main Skill:
+                  decidir o que fazer com o comentário «não mexer».
+                </p>
+                <span class="badge-soft">Documentação</span>
+                <!--<div class="cardFooter"><span class="badge-soft">Documentação</span><a></a></div>-->
+              </div>
+            </div>
           </article>
         </div>
       </section>
     </main>
 
     <!-- Rodapé -->
-    <footer class="site-footer py-5 mt-5">
-      <div class="container">
-        <div class="row g-4">
-          <section class="col-12 col-md-5">
-            <h2 class="h5 fw-bold">Kora Tech</h2>
-            <p class="text-body-secondary mb-0">
-              Escola de cursos de tecnologia.
-            </p>
-          </section>
-          <nav class="col-6 col-md-3" aria-label="Páginas">
-            <h2 class="h6 fw-bold">Páginas</h2>
-            <ul class="list-unstyled">
-              <li>
-                <a class="link-secondary text-decoration-none" href="home.html"
-                  >Início</a
-                >
-              </li>
-              <li>
-                <a
-                  class="link-secondary text-decoration-none"
-                  href="catalogue.html"
-                  >Cursos</a
-                >
-              </li>
-              <li>
-                <a class="link-secondary text-decoration-none" href="about.html"
-                  >Sobre</a
-                >
-              </li>
-              <li>
-                <a class="link-secondary text-decoration-none" href="news.html"
-                  >Notícias</a
-                >
-              </li>
-              <li>
-                <a
-                  class="link-secondary text-decoration-none"
-                  href="contact.html"
-                  >Contacto</a
-                >
-              </li>
-              <li>
-                <a class="link-secondary text-decoration-none" href="faq.html"
-                  >Perguntas Frequentes</a
-                >
-              </li>
-            </ul>
-          </nav>
-          <section class="col-6 col-md-4">
-            <h2 class="h6 fw-bold">Redes sociais</h2>
-            <ul class="list-unstyled d-flex flex-wrap gap-3">
-              <li>
-                <a
-                  class="link-secondary"
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener"
-                  >Instagram</a
-                >
-              </li>
-              <li>
-                <a
-                  class="link-secondary"
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener"
-                  >LinkedIn</a
-                >
-              </li>
-              <li>
-                <a
-                  class="link-secondary"
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener"
-                  >GitHub</a
-                >
-              </li>
-            </ul>
-          </section>
-        </div>
-        <p class="text-center text-body-secondary small mt-4 mb-0">
-          © 2026 Kora Tech. Todos os direitos reservados.
-        </p>
-      </div>
-    </footer>
+    <div id="footer-placeholder"></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/home.js"></script>
   </body>
 </html>
