@@ -1,3 +1,11 @@
+//ask if the text in window.location.pathname contains "/html/"  and save in const subpage
+    const isSubpage = window.location.pathname.includes("/html/");
+    //ask isSubpage
+    const basePath = isSubpage ? "../" : "";
+//once these lines have run, basePath lets you turn a path written from the root
+//  into a path that works from whichever page is open.
+
+
 //objecto> um curso inteiro
 //array> uma lista de cursos
 
@@ -10,74 +18,74 @@
 const courses = [
   {
     name: "Arqueologia da Abstração",
-    duration: 320,
+    duration: "320 h",
     description:
       "Escavar código legado sem acordar a produção: datar commits, mapear dependências e decidir o que fazer com o comentário «não mexer».",
     category: "Documentação",
-    image: " ../assets/growtika-EEaE5_mx8Rw-unsplash.jpg",
+    image: "assets/growtika-EEaE5_mx8Rw-unsplash.jpg",
     alt: "Ilustração 3D de um cubo de vidro com uma rede de ligações lá dentro, pousado numa grelha de juntas vermelhas.",
   },
   {
     name: "Aikido para Pedidos de Última Hora",
-    duration: 200,
+    duration: "200 h",
     description:
       "Redirecionar a energia do pedido em vez de lhe resistir: dizer «sim, e…» a scope creep, prazos impossíveis e reuniões que podiam ser um email.",
     category: "Hubris Skills",
-    image: "../assets/growtika-8z9YLbQhxvE-unsplash.jpg",
+    image: "assets/growtika-8z9YLbQhxvE-unsplash.jpg",
     alt: "Ilustração 3D de cubos de vidro verdes a seguir um tubo escuro até uma roda de válvula dourada.",
   },
   {
     name: "Skills Transumanas: Versão 2.0 de Ti",
-    duration: 280,
+    duration: "280 h",
     description:
       "Aumentar capacidades humanas com IA sem perder a parte humana: o que delegar, o que afiar e o que nunca terceirizar.",
     category: "Hubris Skills",
-    image: "../assets/growtika-pOWw4jJxKO8-unsplash.jpg",
+    image: "assets/growtika-pOWw4jJxKO8-unsplash.jpg",
     alt: "Ilustração 3D de um cérebro sobre uma espiral de esferas prateadas, com fios de luz azul a cair dele.",
   },
   {
     name: "Observabilidade ou: Onde Está o Wally?",
-    duration: 240,
+    duration: "240 h",
     description:
       "Logs e métricas para encontrar o bug que só aparece à sexta às 17h59.",
     category: "Observabilidade",
-    image: "../assets/growtika-0_SXOMJnhqI-unsplash.jpg",
+    image: "assets/growtika-0_SXOMJnhqI-unsplash.jpg",
     alt: "Ilustração 3D de uma esfera de cristal sobre degraus em arco vermelhos e pretos, rodeada de anéis concêntricos como um sinal.",
   },
   {
     name: "Quem Testa os Testes?",
-    duration: 360,
+    duration: "360 h",
     description:
       "Avaliações para agentes de IA que decidem sozinhos, sen passar cartão.",
     category: "Engenhairia",
-    image: "../assets/growtika-Mw3SqzUt_WM-unsplash.jpg",
+    image: "assets/growtika-Mw3SqzUt_WM-unsplash.jpg",
     alt: "Ilustração 3D de um cubo de vidro com uma esfera, suspenso por cima de uma barra de onde pendem seis esferas azuis.",
   },
   {
     name: "Git Blame: Uma Série Forense",
-    duration: 280,
+    duration: "280 h",
     description:
       "Descobrir quem escreveu aquela linha às 3 da manhã, e descobrir que foste tu.",
     category: "Observabilidade",
-    image: "../assets/growtika-hFVYuJ-Eqjs-unsplash.jpg",
+    image: "assets/growtika-hFVYuJ-Eqjs-unsplash.jpg",
     alt: "Ilustração 3D de anéis de cubos azuis em arame, empilhados em camadas e ligados por tubos cor de cobre.",
   },
   {
     name: "Programar a Dois com um Fantasma",
-    duration: 320,
+    duration: "320 h",
     description:
       "Pair programming com um agente de IA: quem conduz, quem revê e como evitar que o fantasma assuste a base de código.",
     category: "Engenhairia",
-    image: "../assets/growtika-sTbhw3_IUd4-unsplash.jpg",
+    image: "assets/growtika-sTbhw3_IUd4-unsplash.jpg",
     alt: "Ilustração 3D de uma sala de vidro com uma rede de cubos ligados por fios, atravessada por barras vermelhas e azuis.",
   },
   {
     name: "A Documentação que Ninguém Leu (Até Agora)",
-    duration: 160,
+    duration: "160 h",
     description:
       "READMEs, registos de decisões e diagramas que sobrevivem ao primeiro café e não mentem ao segundo.",
     category: "Documentação",
-    image: "../assets/growtika-ZfVyuV8l7WU-unsplash.jpg",
+    image: "assets/growtika-ZfVyuV8l7WU-unsplash.jpg",
     alt: "Ilustração 3D de filas de cubos azuis iguais, cada um com um símbolo de leme branco.",
   },
 ];
@@ -110,7 +118,7 @@ function renderCard(courses) {
     const cardImage = document.createElement("img");
     cardImage.classList.add("card-img-top");
     courseCard.append(cardImage);
-    cardImage.src = oneCourse.image;
+    cardImage.src = basePath + oneCourse.image;
     cardImage.alt = oneCourse.alt;
 
     // criar elemento X a partir do DOM, atribuir classes a x, e append ao elemento anterior
@@ -137,9 +145,13 @@ function renderCard(courses) {
     cardBody.append(cardDescription);
     cardDescription.textContent = oneCourse.description;
     //
+    const cardFooter = document.createElement("div");
+    cardFooter.classList.add("card-footer", "d-flex", "justify-content-between", "align-items-center");
+    courseCard.append(cardFooter);
+
     const cardCategory = document.createElement("span");
-    cardCategory.classList.add("badge-soft", "mt-auto");
-    cardBody.append(cardCategory);
+    cardCategory.classList.add("badge-soft");
+    cardFooter.append(cardCategory);
     cardCategory.textContent = oneCourse.category;
   });
 }
