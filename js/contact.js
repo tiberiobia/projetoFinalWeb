@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return emailRegex.test(email.trim());
   }
 
+
   // Validação em tempo real (à medida que o utilizador digita)
   nameInput.addEventListener("input", () => {
     setFieldState(nameInput, nameInput.value.trim().length >= 3);
@@ -67,17 +68,37 @@ document.addEventListener("DOMContentLoaded", () => {
     setFieldState(messageInput, isMessageValid);
     setFieldState(termsCheckbox, isTermsValid);
 
+    // Função para mostrar feedback visual no formulário
+  function showFeedback(type, iconText, titleText, detailText) {
+    if (!formFeedback) return;
+
+    formFeedback.replaceChildren();
+    formFeedback.className = `alert alert-${type} d-flex align-items-center mt-3`;
+
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "fs-4 me-2";
+    iconSpan.setAttribute("aria-hidden", "true");
+    iconSpan.textContent = iconText;
+
+    const textWrapper = document.createElement("div");
+    const strongTitle = document.createElement("strong");
+    strongTitle.textContent = `${titleText} `;
+
+    const detailNode = document.createTextNode(detailText);
+    textWrapper.append(strongTitle, detailNode);
+    formFeedback.append(iconSpan, textWrapper);
+  }
+
     const isFormValid = isNameValid && isEmailValid && isSubjectValid && isMessageValid && isTermsValid;
 
     if (isFormValid) {
       // Mensagem de Sucesso
-      formFeedback.className = "alert alert-success d-flex align-items-center mt-3";
-      formFeedback.innerHTML = `
-        <span class="fs-4 me-2">✅</span>
-        <div>
-          <strong>Mensagem enviada com sucesso!</strong> Obrigado pelo contacto, responderemos em breve.
-        </div>
-      `;
+     showFeedback(
+        "success",
+        "✅",
+        "Mensagem enviada com sucesso!",
+        "Obrigado pelo contacto, responderemos em breve."
+      );
 
       // Limpa o formulário após 3 segundos
       setTimeout(() => {
@@ -88,13 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 3000);
     } else {
       // Mensagem de Erro
-      formFeedback.className = "alert alert-danger d-flex align-items-center mt-3";
-      formFeedback.innerHTML = `
-        <span class="fs-4 me-2">⚠️</span>
-        <div>
-          <strong>Atenção:</strong> Por favor, preencha corretamente todos os campos assinalados a vermelho.
-        </div>
-      `;
+     showFeedback(
+        "danger",
+        "⚠️",
+        "Atenção:",
+        "Por favor, preencha corretamente todos os campos assinalados."
+      );
     }
   });
 });
