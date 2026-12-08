@@ -4,10 +4,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cursos</title>
+    <title>Perguntas Frequentes | Kora Tech</title>
     <meta
       name="description"
-      content="Kora Tech: 8 percursos para iniciantes."
+      content="Esclareça as principais dúvidas sobre os percursos e formações da Kora Tech."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <!--pre-connect https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect -->
@@ -22,12 +22,14 @@
     />
     <link href="../css/global.css" rel="stylesheet" />
     <!--CMT alternativa nos requisitos do enunciado: a avaliar  -->
+    <script src="../js/catalogue.js" defer></script>
+    <script src="../js/main.js" defer></script>
   </head>
 
   <body>
      <!-- Cabeçalho / Navbar -->
   <div id="header-placeholder"></div>
-   <main>
+   <main class="site-main">
       <section class="py-5 mt-3" id="faq" aria-labelledby="faq-titulo">
         <div class="container">
           <div class="row justify-content-center">
@@ -40,7 +42,7 @@
               <div class="accordion" id="accordionKoraFaq">
                 <div class="accordion-item">
                   <h2 class="accordion-header" id="faqHeading1">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="" aria-controls="faqCollapse1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
                       Preciso de experiência prévia para começar os percursos?
                     </button>
                   </h2>
@@ -99,6 +101,6 @@
    <div id="footer-placeholder"></div>
 
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/home.js"></script>
-  <script src="../js/main.js"></script>
+  
   </body>
+</html>

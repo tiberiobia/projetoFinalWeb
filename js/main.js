@@ -22,29 +22,60 @@ function updateThemeButton(btn, theme) {
     if (!btn) return;
     const isDark = theme === "dark";
     btn.textContent = isDark ? "☀️ Claro" : "🌙 Escuro";
-    btn.setAttribute("aria-label", isDark ? "Mudar para modo claro" : "Mudar para modo escuro");
+    btn.setAttribute("aria-label", 
+        isDark ? "Mudar para modo claro" : "Mudar para modo escuro");
 }
 
 // Carrega o Header e o Footer
 document.addEventListener("DOMContentLoaded", function () {
     const isSubpage = window.location.pathname.includes("/html/");
     const basePath = isSubpage ? "../" : "";
-
+    // Função para corrigir links relativos no Header e Footer
+    function fixRelativeLinks(container) {
+    if (!isSubpage) {
+      container.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("../html/")) {
+          link.setAttribute("href", href.replace("../html/", "html/"));
+        } else if (href === "../index.html") {
+          link.setAttribute("href", "index.html");
+        }
+      });
+    }
+  }
+    // Função para carregar um componente HTML
     function loadComponent(elementId, filePath, callback) {
         const element = document.getElementById(elementId);
         if (!element) return;
+        // Se header.html / footer.html estiverem em html/ ou na raiz, tenta o caminho esperado
+        const candidatePaths = [
+        `${basePath}html/${filePath}`,
+        `${basePath}${filePath}`,
+        ];
 
-        fetch(basePath + filePath)// fetch o arquivo HTML do componente
+        function tryFetch(index) {
+        if (index >= candidatePaths.length) {
+            console.error("Erro ao carregar componente:", filePath);
+            return;
+        }
+
+        fetch(candidatePaths[index])
             .then((response) => {
-                if (!response.ok) throw new Error("Erro ao carregar " + filePath);
-                return response.text();
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.text();
             })
-            .then((data) => {// insere o conteúdo do componente no elemento
-                element.innerHTML = data;
-                if (callback) callback(element);// chama o callback se fornecido
+            .then((data) => {
+            element.innerHTML = data;
+            fixRelativeLinks(element);
+            if (callback) callback(element);
             })
-            .catch((error) => console.error(error));
+            .catch(() => tryFetch(index + 1));
+        }
+
+        tryFetch(0);
     }
+
+        
 
     // Carrega o Header
     loadComponent("header-placeholder", "html/header.html", function (headerEl) {

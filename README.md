@@ -1,4 +1,4 @@
-# 🌐  — Projeto Final de Programação Web
+# 🌐 Kora Tech — Projeto Final de Programação Web
 
 
 >**Curso:** Software Developer (CESAE Digital)
@@ -24,25 +24,24 @@
 
 # Estrutura das Páginas do Website
 
-O projeto é constituído por **6 páginas estáticas**com cabeçalho (`<header>` / `<nav>`) e rodapé (`<footer>`) unificados e responsivos:
-
-1. **`home.html`(inicio)**: Faixa de abertura (*hero section*), 
-2. **`catalogue.html`(Catálogo)**: 
-3. **`news.htm`(Noticias)**: 
-4. **`contact.html`(Contacto)**: 
+O site conta com cabeçalho (`<header>` / `<nav>`) e rodapé (`<footer>`) consistentes e responsivos:
+1. **`index.html` (Início):** Apresentação da escola, faixa de abertura (*hero*), números da escola e carrossel de cursos em destaque.
+2. **`html/catalogue.html` (Catálogo):** Catálogo dinâmico de 8 cursos renderizado via JavaScript, com pesquisa por texto e filtro por categoria.
+3. **`html/news.html` (Notícias):** Carrossel de destaques e grelha de notícias/eventos com componentes Bootstrap.
+4. **`html/contact.html` (Contacto):** Informações de contacto e formulário validado com JavaScript e feedback visual Bootstrap.
 5. **`about.html`(Sobre Nós)**: 
-6. **`faq.html`(Perguntas frequentes)**: 
+6. **`html/faq.html` (Perguntas Frequentes):** Acordeão interativo com perguntas e respostas frequentes. 
 
 =====================================================================
 
 # Funcionalidades JavaScript
 
-o javascript foi construido em paginas individuas para cada pagina html
+O código JavaScript está organizado em ficheiros modulares dentro de `js/` e utiliza `defer`:
 
-- **F1 · catálogo criado por JavaScript (mínimo 8 itens)
-- **F2 · filtro por categoria e pesquisa por texto
-- **F3 · formulário com erros e sucesso (is-invalid / is-valid)
-- **F4 · Modo Escuro (Dark Mode):** Alternador no menu de navegação que ativa/desativa a classe `.dark-mode` 
+- **F1 · Catálogo dinâmico:** Criação de cartões a partir do array `courses` (8 cursos) com `createElement`, `textContent` e `append`.
+- **F2 · Pesquisa e filtro:** Pesquisa por texto e filtragem por categoria em tempo real (`input` e `change`).
+- **F3 · Validação de formulário:** Validação dos campos de contacto com `novalidate`, classes `is-valid` e `is-invalid` e mensagens de estado.
+- **F4 · Tema Claro / Escuro:** Alternância de tema (`data-bs-theme` em `light` / `dark`) persistida em `localStorage`.
 
 =====================================================================
 
@@ -59,7 +58,8 @@ o javascript foi construido em paginas individuas para cada pagina html
 
 projetoFinalWeb/ 
 ├── html/
-│   └── home.html 
+│   └── header.html
+│   └── footer.html
 │   └── catalogue.html 
 │   └── about.html 
 │   └── news.html 
@@ -74,15 +74,16 @@ projetoFinalWeb/
 │   └── news.js 
 │   └── contact.js
 ├── assets/ 
-│    └── (imagens do site) 
+│    └── (imagens do site)
+├── index.html 
 └── README.md
 
 
-```
-### 📷 Fontes das Imagens e Créditos
+=====================================================================
+# Fontes das Imagens e Créditos
+As imagens utilizadas encontram-se na pasta assets/ e provêm do Unsplash (licença gratuita/Unsplash):
 
-As imagens utilizadas no página news foram retiradas da plataforma [Unsplash](https://unsplash.com) (banco de imagens livres de direitos autorais) e armazenadas na pasta `assets/`:
-
+**Notícias (html/news.html)**
 1. **`assets/bootcamp.jpeg`**
    * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 1) e Card da Notícia 1 (*Bootcamp Full-Stack*)
    * **Origem:** [https://images.unsplash.com/photo-1517694712202-14dd9538aa97](https://images.unsplash.com/photo-1517694712202-14dd9538aa97)
@@ -91,16 +92,14 @@ As imagens utilizadas no página news foram retiradas da plataforma [Unsplash](h
    * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 3) e Card da Notícia 2 (*Workshop IA Generativa*)
    * **Origem:** [https://images.unsplash.com/photo-1531482615713-2afd69097998](https://images.unsplash.com/photo-1531482615713-2afd69097998)
 
-3. **`assets/equipa.jpeg`**
+3.`assets/equipa.jpeg`**
    * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 2) e Card da Notícia 3 (*Hackathon &amp; Parcerias*)
    * **Origem:** [https://images.unsplash.com/photo-1522071820081-009f0129c71c](https://images.unsplash.com/photo-1522071820081-009f0129c71c)
 
-*(Nota: A página de **Contacto (`contact.html`)** é composta por elementos estruturais do Bootstrap e formulários, não recorrendo a imagens).*
+*
 
-```
-#### Créditos catálogo
 
-As imagens utilizadas na página do catálogo são da autoria de [Growtika](https://unsplash.com/@growtika), foram retiradas da plataforma [Unsplash](https://unsplash.com) (Licença Unsplash) e armazenadas na pasta `assets/`:
+ **Notícias (html/news.html)**
 
 1. **`assets/growtika-EEaE5_mx8Rw-unsplash.jpg`**
    * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Arqueologia da Abstração*
@@ -134,6 +133,6 @@ As imagens utilizadas na página do catálogo são da autoria de [Growtika](http
    * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *A Documentação que Ninguém Leu (Até Agora)*
    * **Origem:** [https://unsplash.com/photos/ZfVyuV8l7WU](https://unsplash.com/photos/ZfVyuV8l7WU)
 
-### 📚 Bibliotecas
+### Bibliotecas
 
 * [Bootstrap Icons](https://icons.getbootstrap.com) — ícones, licença MIT
