@@ -249,7 +249,7 @@ h1, h2, h3, .navbar-brand {
 #coursesCarousel .card-img-top {
   height: 230px;
 }
-
+/* Ajusta a posição das setas do carrossel em telas maiores */
 @media (min-width: 992px) {
   #coursesCarousel .carousel-control-prev {
     left: 2rem;
