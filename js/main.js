@@ -1,9 +1,8 @@
-
 // Aplica o tema guardado logo ao abrir a página 
 const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 document.documentElement.setAttribute("data-bs-theme", savedTheme);
 
-// clique no botão de tema 
+// Clique no botão de tema 
 document.addEventListener("click", function (event) {
     const btn = event.target.closest("#themeToggle");
     if (!btn) return;
@@ -30,61 +29,62 @@ function updateThemeButton(btn, theme) {
 document.addEventListener("DOMContentLoaded", function () {
     const isSubpage = window.location.pathname.includes("/html/");
     const basePath = isSubpage ? "../" : "";
+
     // Função para corrigir links relativos no Header e Footer
     function fixRelativeLinks(container) {
-    if (!isSubpage) {
-      container.querySelectorAll("a[href]").forEach((link) => {
-        const href = link.getAttribute("href");
-        if (href && href.startsWith("../html/")) {
-          link.setAttribute("href", href.replace("../html/", "html/"));
-        } else if (href === "../index.html") {
-          link.setAttribute("href", "index.html");
+        if (!isSubpage) {
+            container.querySelectorAll("a[href]").forEach((link) => {
+                const href = link.getAttribute("href");
+                if (href && href.startsWith("../html/")) {
+                    link.setAttribute("href", href.replace("../html/", "html/"));
+                } else if (href === "../index.html") {
+                    link.setAttribute("href", "index.html");
+                }
+            });
         }
-      });
     }
-  }
+
     // Função para carregar um componente HTML
-    function loadComponent(elementId, filePath, callback) {
+    function loadComponent(elementId, fileName, callback) {
         const element = document.getElementById(elementId);
         if (!element) return;
-        // Se header.html / footer.html estiverem em html/ ou na raiz, tenta o caminho esperado
+
+        // Procura o ficheiro na pasta html/ ou na raiz, dependendo de onde a página está
         const candidatePaths = [
-        `${basePath}html/${filePath}`,
-        `${basePath}${filePath}`,
+            `${basePath}html/${fileName}`,
+            `${basePath}${fileName}`
         ];
 
         function tryFetch(index) {
-        if (index >= candidatePaths.length) {
-            console.error("Erro ao carregar componente:", filePath);
-            return;
-        }
+            if (index >= candidatePaths.length) {
+                console.error("Erro ao carregar componente:", fileName);
+                return;
+            }
 
-        fetch(candidatePaths[index])
-            .then((response) => {
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            return response.text();
-            })
-            .then((data) => {
-            element.innerHTML = data;
-            fixRelativeLinks(element);
-            if (callback) callback(element);
-            })
-            .catch(() => tryFetch(index + 1));
+            fetch(candidatePaths[index])
+                .then((response) => {
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    return response.text();
+                })
+                .then((data) => {
+                    element.innerHTML = data;
+                    fixRelativeLinks(element);
+                    if (callback) callback(element);
+                })
+                .catch(() => tryFetch(index + 1));
         }
 
         tryFetch(0);
     }
 
-        
-
     // Carrega o Header
-    loadComponent("header-placeholder", "html/header.html", function (headerEl) {
+    loadComponent("header-placeholder", "header.html", function (headerEl) {
         const btn = document.getElementById("themeToggle");
         const currentTheme = document.documentElement.getAttribute("data-bs-theme");
         updateThemeButton(btn, currentTheme);
 
         // Destaca o link ativo no menu
-        const currentPage = window.location.pathname.split("/").pop() || "home.html";
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
         headerEl.querySelectorAll(".nav-link").forEach((link) => {
             link.classList.remove("active");
             const href = link.getAttribute("href");
@@ -95,5 +95,5 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Carrega o Footer
-    loadComponent("footer-placeholder", "html/footer.html");
+    loadComponent("footer-placeholder", "footer.html");
 });
