@@ -4,8 +4,8 @@ if (coursesCarousel) {
   // Verifica se a variável window.courseCatalog é um array antes de usá-la
   const courses = Array.isArray(window.courseCatalog) ? window.courseCatalog : [];
   // Limpa os indicadores e o conteúdo do carrossel antes de preenchê-los
-  const indicators = coursesCarousel.querySelector(".carousel-indicators");
-  const carouselInner = coursesCarousel.querySelector(".carousel-inner");
+  const indicators = coursesCarousel.querySelector(".carousel-indicators");// Faz referência aos indicadores do carrossel
+  const carouselInner = coursesCarousel.querySelector(".carousel-inner");// Faz referência ao conteúdo do carrossel
 
   // Preenche os indicadores e o conteúdo do carrossel com os cursos
   if (indicators && carouselInner && courses.length > 0) {

@@ -4,11 +4,11 @@ document.documentElement.setAttribute("data-bs-theme", savedTheme);
 
 // Clique no botão de tema 
 document.addEventListener("click", function (event) {
-    const btn = event.target.closest("#themeToggle");
+    const btn = event.target.closest("#themeToggle");// Verifica se o botão existe
     if (!btn) return;
 
     const html = document.documentElement;
-    const currentTheme = html.getAttribute("data-bs-theme");
+    const currentTheme = html.getAttribute("data-bs-theme");// Alterna entre os temas
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
     html.setAttribute("data-bs-theme", nextTheme);
@@ -28,7 +28,7 @@ function updateThemeButton(btn, theme) {
 // Carrega o Header e o Footer
 document.addEventListener("DOMContentLoaded", function () {
     const isSubpage = window.location.pathname.includes("/html/");
-    const basePath = isSubpage ? "../" : "";
+    const basePath = isSubpage ? "../" : "";// Define o caminho base para os ficheiros HTML
 
     // Função para corrigir links relativos no Header e Footer
     function fixRelativeLinks(container) {
@@ -55,18 +55,18 @@ document.addEventListener("DOMContentLoaded", function () {
             `${basePath}${fileName}`
         ];
 
-        function tryFetch(index) {
+        function tryFetch(index) {// Tenta carregar o ficheiro a partir dos caminhos candidatos
             if (index >= candidatePaths.length) {
                 console.error("Erro ao carregar componente:", fileName);
                 return;
             }
 
             fetch(candidatePaths[index])
-                .then((response) => {
+                .then((response) => {// Verifica se a resposta é válida
                     if (!response.ok) throw new Error("HTTP " + response.status);
                     return response.text();
                 })
-                .then((data) => {
+                .then((data) => {// Insere o conteúdo no elemento e corrige os links relativos
                     element.innerHTML = data;
                     fixRelativeLinks(element);
                     if (callback) callback(element);
@@ -74,13 +74,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 .catch(() => tryFetch(index + 1));
         }
 
-        tryFetch(0);
+        tryFetch(0);// Inicia a tentativa de carregamento do ficheiro
     }
 
     // Carrega o Header
-    loadComponent("header-placeholder", "header.html", function (headerEl) {
+    loadComponent("header-placeholder", "header.html", function (headerEl) { //FUNÇÃO DE CALLBACK APÓS O CARREGAMENTO DO HEADER
         const btn = document.getElementById("themeToggle");
-        const currentTheme = document.documentElement.getAttribute("data-bs-theme");
+        const currentTheme = document.documentElement.getAttribute("data-bs-theme");// Atualiza o botão de tema com base no tema atual
         updateThemeButton(btn, currentTheme);
 
         // Destaca o link ativo no menu

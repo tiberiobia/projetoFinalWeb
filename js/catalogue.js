@@ -183,10 +183,11 @@ function filterCourses() {
   const searchResults = courses.filter(
     (oneCourse) =>
       (oneCourse.name.toLowerCase().includes(userInput) ||
-        oneCourse.description.toLowerCase().includes(userInput)) &&
+        oneCourse.description.toLowerCase().includes(userInput) ||
+         oneCourse.category.toLowerCase().includes(userInput)) &&
       (userCategory === "all" || oneCourse.category === userCategory)
   );
-  // oneCourse.category.toLowerCase().includes(userInput)) &&
+ 
 
   //posicional
  renderCard(searchResults, courses);
