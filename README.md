@@ -8,8 +8,8 @@
 =====================================================================
 
 # Links Oficiais do Projeto
-* **GitHub Pages (Site Publicado):** 
-* **Repositório GitHub:**
+* **GitHub Pages (Site Publicado):** https://tiberiobia.github.io/projetoFinalWeb/
+* **Repositório GitHub:**https://github.com/tiberiobia/projetoFinalWeb
 
 =====================================================================
 
