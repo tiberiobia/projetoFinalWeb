@@ -6,7 +6,7 @@
 [data-bs-theme="light"] {
   --brand-primary: #6d28d9;       
   --brand-light: #8b5cf6;       
-  --brand-accent: #06b6d4;        
+  --brand-accent: #12c4e4;        
   --brand-glow: rgba(109, 40, 217, 0.28);
   
   --nav-glass: rgba(255, 255, 255, 0.78);
@@ -257,4 +257,24 @@ h1, h2, h3, .navbar-brand {
   #coursesCarousel .carousel-control-next {
     right: 2rem;
   }
+}
+
+/* Botão secundário com contorno da marca */
+.btn-brand-outline {
+  color: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  background-color: transparent;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  transition: all 0.25s ease;
+}
+
+.btn-brand-outline:hover,
+.btn-brand-outline:focus {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--brand-glow);
 }

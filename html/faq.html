@@ -29,16 +29,18 @@
   <body>
      <!-- Cabeçalho / Navbar -->
   <div id="header-placeholder"></div>
+
    <main class="site-main">
-      <section class="py-5 mt-3" id="faq" aria-labelledby="faq-titulo">
-        <div class="container">
+      <section class="page-hero py-5 mt-3 border-bottom" id="faq" aria-labelledby="faq-titulo">
+        <div class="container py-3 text-center">
           <div class="row justify-content-center">
             <div class="col-lg-8">
-              <h1 id="faq-titulo" class="fw-bold text-center mb-3">Perguntas Frequentes</h1>
-              <p class="text-body-secondary text-center mb-5">
+              <h1 id="faq-titulo" class="display-5 fw-bold text-center mb-3">Perguntas Frequentes</h1>
+              <p class="lead text-body-secondary text-center hero-text mb-5">
                 Esclareça as principais dúvidas sobre os 8 percursos para iniciantes da Kora Tech.
               </p>
-
+         
+             
               <div class="accordion" id="accordionKoraFaq">
                 <div class="accordion-item">
                   <h2 class="accordion-header" id="faqHeading1">
@@ -52,7 +54,7 @@
                     </div>
                   </div>
                 </div>
-
+                <!-- Lista de Perguntas (Acordeão Estilizado) -->
                 <div class="accordion-item">
                   <h2 class="accordion-header" id="faqHeading2">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
@@ -92,6 +94,20 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-5" aria-labelledby="faq-cta-titulo">
+        <div class="container">
+          <div class="course-card plan-featured p-4 p-md-5 text-center">
+            <h2 id="faq-cta-titulo" class="fw-bold mb-3">Ainda tem alguma dúvida?</h2>
+            <p class="text-body-secondary mb-4 mx-auto hero-text">
+              A nossa equipa está disponível para ajudar a escolher o percurso ideal ou esclarecer qualquer questão sobre a plataforma.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+              <a href="contact.html" class="btn btn-brand">Falar Connosco</a>
+              <a href="catalogue.html" class="btn btn-brand-outline rounded-3 px-4 py-2 fw-semibold">Explorar Cursos</a>
             </div>
           </div>
         </div>
