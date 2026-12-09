@@ -186,6 +186,7 @@ function filterCourses() {
         oneCourse.description.toLowerCase().includes(userInput)) &&
       (userCategory === "all" || oneCourse.category === userCategory)
   );
+  // oneCourse.category.toLowerCase().includes(userInput)) &&
 
   //posicional
  renderCard(searchResults, courses);
