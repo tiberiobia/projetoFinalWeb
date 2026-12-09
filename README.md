@@ -83,6 +83,11 @@ projetoFinalWeb/
 # Fontes das Imagens e Créditos
 As imagens utilizadas encontram-se na pasta assets/ e provêm do Unsplash (licença gratuita/Unsplash):
 
+**Index (html/index.html)**
+1. **`assets/imagem-home.jpg`**
+   * **Utilização:** Página Inicial (`index.html`) — hero section
+   * **Origem:** [https://unsplash.com/pt-br/fotografias/tres-pessoas-sentadas-em-frente-a-mesa-rindo-juntas-g1Kr4Ozfoac]
+   
 **Notícias (html/news.html)**
 1. **`assets/bootcamp.jpeg`**
    * **Utilização:** Página de Notícias (`news.html`) — Carrossel (Slide 1) e Card da Notícia 1 (*Bootcamp Full-Stack*)
@@ -99,7 +104,7 @@ As imagens utilizadas encontram-se na pasta assets/ e provêm do Unsplash (licen
 *
 
 
- **Notícias (html/news.html)**
+ **Catalogo (html/catalogue.html)**
 
 1. **`assets/growtika-EEaE5_mx8Rw-unsplash.jpg`**
    * **Utilização:** Página do Catálogo (`catalogue.html`) — Card do curso *Arqueologia da Abstração*
